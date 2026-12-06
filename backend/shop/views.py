@@ -59,7 +59,7 @@ def _product_dicts():
 # ------------------------------------------------------------------ catalogue
 
 @api_view(["GET"])
-def product_list(request):
+def product_list(request, format=None):
     qs = Product.objects.filter(active=True)
     category = request.query_params.get("category")
     if category and category != "All":
@@ -68,7 +68,7 @@ def product_list(request):
 
 
 @api_view(["GET"])
-def product_detail(request, pk):
+def product_detail(request, pk, format=None):
     try:
         p = Product.objects.get(pk=pk, active=True)
     except Product.DoesNotExist:
@@ -79,7 +79,7 @@ def product_detail(request, pk):
 
 
 @api_view(["GET"])
-def categories(request):
+def categories(request, format=None):
     cats = list(Product.objects.filter(active=True).order_by()
                 .values_list("category", flat=True).distinct())
     return Response(cats)
@@ -99,7 +99,7 @@ def create_product(request):
 # ------------------------------------------------------------------- AI APIs
 
 @api_view(["GET"])
-def ai_search(request):
+def ai_search(request, format=None):
     q = request.query_params.get("q", "").strip()
     if not q:
         return Response({"query": q, "results": []})
@@ -124,7 +124,7 @@ def ai_search(request):
 
 
 @api_view(["GET"])
-def ai_recommend(request):
+def ai_recommend(request, format=None):
     viewed = [int(v) for v in request.query_params.get("viewed", "").split(",") if v.strip().isdigit()]
     engine = get_engine()
     scored = engine["recommender"].for_history(viewed, top_k=4)
@@ -170,7 +170,7 @@ def ai_describe(request):
 
 
 @api_view(["GET"])
-def ai_summarize_reviews(request, pk):
+def ai_summarize_reviews(request, pk, format=None):
     try:
         p = Product.objects.get(pk=pk)
     except Product.DoesNotExist:
@@ -247,7 +247,7 @@ def create_order(request):
 
 
 @api_view(["GET"])
-def order_list(request):
+def order_list(request, format=None):
     return Response(OrderSerializer(Order.objects.order_by("-id")[:20], many=True).data)
 
 
@@ -255,7 +255,7 @@ def order_list(request):
 
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])
-def admin_kpis(request):
+def admin_kpis(request, format=None):
     rev = ExpressionWrapper(F("price") * F("sales"),
                             output_field=DecimalField(max_digits=12, decimal_places=2))
     qs = Product.objects.annotate(rev=rev)
@@ -284,7 +284,7 @@ def admin_kpis(request):
 
 
 @api_view(["GET"])
-def db_status(request):
+def db_status(request, format=None):
     """Returns the active database engine - evidence that MySQL is in use."""
     return Response({"database": connection.settings_dict["ENGINE"],
                      "name": str(connection.settings_dict["NAME"]),
