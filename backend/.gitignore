@@ -1,0 +1,25 @@
+# API keys and credentials - never commit
+.env
+.env.*
+!.env.example
+
+# Secrets and local config
+*.key
+*.pem
+secrets.json
+
+# Python virtual environment and cache
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Local Django database
+db.sqlite3
+
+# Debug logs
+ai_debug.log
+*.log
+
+# Media uploads
+media/

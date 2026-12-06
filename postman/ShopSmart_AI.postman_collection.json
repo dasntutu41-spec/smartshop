@@ -1,0 +1,67 @@
+{
+  "info": {
+    "name": "SmartShop AI API",
+    "description": "Postman collection for the SmartShop AI Django REST API (PDWD-GAS project). Run the backend first: python manage.py runserver",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000/api" }
+  ],
+  "item": [
+    {
+      "name": "Catalogue",
+      "item": [
+        { "name": "List products", "request": { "method": "GET", "url": "{{baseUrl}}/products/" } },
+        { "name": "List products (category filter)", "request": { "method": "GET", "url": "{{baseUrl}}/products/?category=Electronics" } },
+        { "name": "Product detail", "request": { "method": "GET", "url": "{{baseUrl}}/products/1/" } },
+        { "name": "Categories", "request": { "method": "GET", "url": "{{baseUrl}}/categories/" } }
+      ]
+    },
+    {
+      "name": "AI Features",
+      "item": [
+        { "name": "AI 1 - Semantic smart search", "request": { "method": "GET", "url": "{{baseUrl}}/ai/search/?q=warm clothes for winter" } },
+        { "name": "AI 1 - Search with budget (under $50)", "request": { "method": "GET", "url": "{{baseUrl}}/ai/search/?q=gifts under 50" } },
+        { "name": "AI 2 - Personalized recommendations", "request": { "method": "GET", "url": "{{baseUrl}}/ai/recommend/?viewed=1,5" } },
+        { "name": "AI 3 - Chatbot message", "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"message\": \"find me wireless headphones\",\n  \"session_id\": \"postman-test\"\n}" },
+            "url": "{{baseUrl}}/ai/chat/"
+        } },
+        { "name": "AI 3 - Chatbot KB (shipping)", "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"message\": \"what is your shipping policy?\",\n  \"session_id\": \"postman-test\"\n}" },
+            "url": "{{baseUrl}}/ai/chat/"
+        } },
+        { "name": "AI 4 - Generate product description", "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Wireless Charging Pad\",\n  \"category\": \"Electronics\",\n  \"tags\": \"wireless charging, slim, LED indicator\",\n  \"price\": 39.99\n}" },
+            "url": "{{baseUrl}}/ai/describe/"
+        } },
+        { "name": "AI 5 - Summarize product reviews", "request": { "method": "GET", "url": "{{baseUrl}}/ai/reviews/8/summarize/" } }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        { "name": "Create order", "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"customer_name\": \"Iskandar Bin Hussin\",\n  \"email\": \"iskandar@example.com\",\n  \"address\": \"123 Demo Street, Singapore\",\n  \"items\": [\n    { \"product_id\": 1, \"quantity\": 1 },\n    { \"product_id\": 12, \"quantity\": 2 }\n  ]\n}" },
+            "url": "{{baseUrl}}/orders/create/"
+        } },
+        { "name": "List orders", "request": { "method": "GET", "url": "{{baseUrl}}/orders/" } }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        { "name": "DB status (MySQL check)", "request": { "method": "GET", "url": "{{baseUrl}}/admin/db-status/" } },
+        { "name": "KPI dashboard data", "request": { "method": "GET", "url": "{{baseUrl}}/admin/kpis/" } }
+      ]
+    }
+  ]
+}

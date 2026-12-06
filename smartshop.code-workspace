@@ -1,0 +1,33 @@
+{
+  "folders": [
+    { "path": ".", "name": "SmartShop AI" }
+  ],
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Run Django API (port 8000)",
+        "type": "shell",
+        "options": { "cwd": "${workspaceFolder}/backend" },
+        "command": "python manage.py runserver",
+        "isBackground": true,
+        "problemMatcher": []
+      },
+      {
+        "label": "Run React frontend (port 5173)",
+        "type": "shell",
+        "options": { "cwd": "${workspaceFolder}/frontend" },
+        "command": "npm run dev",
+        "isBackground": true,
+        "problemMatcher": []
+      },
+      {
+        "label": "Run all tests",
+        "type": "shell",
+        "options": { "cwd": "${workspaceFolder}/backend" },
+        "command": "python manage.py test shop",
+        "problemMatcher": []
+      }
+    ]
+  }
+}
